@@ -1,222 +1,238 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rakesh weds Lakshmi - Wedding Invitation</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-    
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+    <title>Wedding Invitation | Rakesh & Laxmi</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gold: #D4AF37;
             --maroon: #800000;
-            --cream: #FFFDF5;
-            --text-dark: #333;
+            --gold: #D4AF37;
+            --cream: #FFFDD0;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
         body {
             background-color: var(--cream);
-            font-family: 'Tiro Devanagari Hindi', serif;
-            color: var(--text-dark);
+            color: var(--maroon);
+            font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+        .font-hindi { font-family: 'Arial', sans-serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-royal { font-family: 'Cinzel', serif; }
+
+        /* Parallax Background */
+        .parallax-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,253,208,1) 0%, rgba(245,230,180,1) 100%);
+            z-index: -1;
         }
 
-        /* Hero Section */
-        .hero {
-            height: 100vh;
+        .floating-flower {
+            position: absolute;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card-border {
+            border: 4px double var(--gold);
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        section {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            text-align: center;
-            background: linear-gradient(rgba(255,253,245,0.8), rgba(255,253,245,0.8)), 
-                        url('https://www.transparenttextures.com/patterns/mandala.png');
-            border: 15px solid var(--gold);
-            margin: 10px;
-        }
-
-        .ganesha-icon {
-            width: 80px;
-            margin-bottom: 20px;
-            filter: sepia(1) saturate(5) hue-rotate(340deg);
-        }
-
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 4rem;
-            color: var(--maroon);
-            margin-bottom: 10px;
-        }
-
-        .couple-names {
-            font-family: 'Rozha One', serif;
-            font-size: 2.5rem;
-            color: var(--maroon);
-            border-top: 2px solid var(--gold);
-            border-bottom: 2px solid var(--gold);
-            padding: 10px 40px;
-        }
-
-        /* Program Section */
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            color: var(--maroon);
-            margin: 50px 0 30px;
-            text-decoration: underline;
-        }
-
-        .itinerary {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid var(--gold);
-            padding: 20px;
-            width: 300px;
-            text-align: center;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
-            border-radius: 10px;
+            padding: 2rem;
             position: relative;
         }
 
-        .card h3 { color: var(--maroon); margin-bottom: 10px; border-bottom: 1px solid #eee; }
-        .date-time { font-weight: bold; color: #555; }
-
-        /* Family Section */
-        .family-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            background: rgba(212, 175, 55, 0.1);
-            border-radius: 20px;
-            text-align: center;
+        .btn-gold {
+            background-color: var(--maroon);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            transition: all 0.3s;
         }
-
-        .family-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        /* Footer/Address */
-        footer {
-            background: var(--maroon);
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            margin-top: 50px;
-        }
-
-        .contact-info { margin-top: 20px; font-size: 0.9rem; opacity: 0.9; }
-
-        /* Floating Animation */
-        .floating {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2.5rem; }
-            .couple-names { font-size: 1.8rem; }
-            .family-grid { grid-template-columns: 1fr; }
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
         }
     </style>
 </head>
 <body>
 
-    <section class="hero">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Ganesha_symbol.svg" class="ganesha-icon floating" alt="Ganesha">
-        <p style="letter-spacing: 3px;">|| श्री गणेशाय नमः ||</p>
-        <div data-aos="zoom-in">
-            <h1>Mangal Parinay</h1>
-            <div class="couple-names">राकेश <span style="font-size: 1.2rem;">संग</span> लक्ष्मी</div>
-            <p style="margin-top: 20px; font-size: 1.5rem; font-weight: bold;">26 अप्रैल 2026, रविवार</p>
+    <div class="parallax-bg"></div>
+
+    <section id="home" class="text-center">
+        <div class="z-10 reveal">
+            <p class="font-royal text-xl tracking-widest mb-4">|| श्री गणेशाय नमः ||</p>
+            <h2 class="font-hindi text-lg mb-2">मांगलिक परिणयोत्सव</h2>
+            <h1 class="font-script text-7xl md:text-9xl my-6">Rakesh & Laxmi</h1>
+            <div class="w-32 h-1 bg-gold mx-auto my-4" style="background-color: var(--gold);"></div>
+            <p class="text-2xl font-royal uppercase tracking-widest">Sunday, 26 April 2026</p>
         </div>
     </section>
 
-    <h2 class="section-title" data-aos="fade-up">मंगल कार्यक्रम</h2>
-    <div class="itinerary">
-        <div class="card" data-aos="flip-left">
-            <h3>चाक / लगन / भात</h3>
-            <p>गुरुवार, 22 अप्रैल 2026</p>
-            <p class="date-time">दोपहर 12:15 बजे से</p>
+    <section id="invitation" class="bg-opacity-20">
+        <div class="max-w-2xl text-center card-border reveal">
+            <h3 class="font-royal text-2xl mb-6">MANGAL PARINAY</h3>
+            <p class="mb-4 font-hindi">परमपिता परमात्मा की असीम कृपा से</p>
+            <p class="italic text-lg mb-4">"Two souls with but a single thought, two hearts that beat as one."</p>
+            <p class="mb-6 leading-relaxed">
+                Mrs. & Mr. **Gordhan Saini**, **Ramswaroop Saini**, and **Ramlal Saini** cordially invite you to grace the auspicious occasion of the wedding of their grandson/son
+            </p>
+            <div class="text-4xl font-script my-4 text-gold" style="color: var(--gold);">Rakesh</div>
+            <p class="text-sm">With</p>
+            <div class="text-4xl font-script my-4 text-gold" style="color: var(--gold);">Laxmi</div>
+            <p class="mt-6 font-hindi">प्रिस्वित स्थान: नि. अंजी ड्योडीख, बरखेड़ा, तह. मालाखेड़ा (अलवर) राज.</p>
         </div>
-        <div class="card" data-aos="flip-left" data-aos-delay="100">
-            <h3>महिला संगीत / प्रीतिभोज</h3>
-            <p>शनिवार, 25 अप्रैल 2026</p>
-            <p class="date-time">सांय 6:00 बजे से</p>
-        </div>
-        <div class="card" data-aos="flip-left" data-aos-delay="200">
-            <h3>घुड़-चढ़ी / बारात प्रस्थान</h3>
-            <p>रविवार, 26 अप्रैल 2026</p>
-            <p class="date-time">दोपहर 2:00 बजे / सांय 5:00 बजे</p>
-        </div>
-    </div>
+    </section>
 
-    <div class="family-container" data-aos="fade-up">
-        <h2 style="color: var(--maroon);">दर्शनाभिलाषी</h2>
-        <div class="family-grid">
-            <div>
-                <p><strong>रामनिवास, तोफी, पप्पू, गिर्राज,</strong></p>
-                <p>राजेन्द्र, जीतू, रमेश, लल्लू, संजय,</p>
-                <p>सुमित, राजेश, कवनेश, हेमन्त,</p>
-                <p>कपिल, आशीष, हर्षित, संदीप</p>
+    <section id="program">
+        <h2 class="font-royal text-4xl mb-12 border-b-2 border-gold pb-2">Ceremony Details</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full">
+            
+            <div class="card-border reveal text-center">
+                <h4 class="font-royal text-xl text-gold mb-2" style="color: var(--gold);">LAGUN</h4>
+                <p class="font-bold">Thursday, 22 April 2026</p>
+                <p>Time: 12:15 PM</p>
             </div>
-            <div>
-                <p><strong>ननिहाल पक्ष (नाना-नानी):</strong></p>
-                <p>रामकरण-भोरी देवी</p>
-                <p>मुनीम-सुमन</p>
-                <p>पूरन-उषा, राजेन्द्र-गुडिया</p>
-            </div>
-        </div>
-    </div>
 
-    <footer data-aos="fade-in">
-        <h3>विनीत / प्रेषक</h3>
-        <p style="font-size: 1.2rem; margin: 10px 0;">गोरधन सैनी, रामस्वरूप सैनी, रामलाल सैनी</p>
-        <p>नि. जोगी मौहल्ला, बरखेड़ा</p>
-        <p>तह. मालाखेड़ा (अलवर) राज.</p>
-        
-        <div class="contact-info">
-            <p>संपर्क: 8094336081, 9636894817, 9783348694</p>
+            <div class="card-border reveal text-center">
+                <h4 class="font-royal text-xl text-gold mb-2" style="color: var(--gold);">BHAT</h4>
+                <p class="font-bold">Friday, 24 April 2026</p>
+                <p>Time: 5:00 PM</p>
+            </div>
+
+            <div class="card-border reveal text-center">
+                <h4 class="font-royal text-xl text-gold mb-2" style="color: var(--gold);">JALWA / SANGEET</h4>
+                <p class="font-bold">Saturday, 25 April 2026</p>
+                <p>Time: 7:00 PM</p>
+            </div>
+
+            <div class="card-border reveal text-center">
+                <h4 class="font-royal text-xl text-gold mb-2" style="color: var(--gold);">BARAT / WEDDING</h4>
+                <p class="font-bold">Sunday, 26 April 2026</p>
+                <p>Departure: 4:00 PM</p>
+                <p>Preeti Bhoj: 5:00 PM onwards</p>
+            </div>
+
         </div>
-        <br>
-        <p style="font-style: italic; font-size: 0.8rem;">"मेरे भाई की शादी में जलूल-जलूल आना..." - बाल मनुहार</p>
+    </section>
+
+    <section id="family">
+        <div class="max-w-4xl w-full text-center">
+            <h3 class="font-royal text-3xl mb-8">With Best Compliments</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="reveal">
+                    <p class="font-bold">Gordhan Saini</p>
+                    <p class="text-sm">Mob: 8094336081</p>
+                </div>
+                <div class="reveal">
+                    <p class="font-bold">Ramswaroop Saini</p>
+                    <p class="text-sm">Mob: 9536894517</p>
+                </div>
+                <div class="reveal">
+                    <p class="font-bold">Ramlal Saini</p>
+                    <p class="text-sm">Mob: 9783348694</p>
+                </div>
+            </div>
+            
+            <div class="reveal card-border inline-block px-10">
+                <p class="font-hindi text-sm mb-2">दर्शनभिलाषी:</p>
+                <p class="text-xs italic">
+                    Ramniwas, Deepchand, Pappu, Giriraj, Rajesh, Jeetu, Sunil, Ashish, Harsh & Saini Family
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="text-center reveal">
+            <h3 class="font-royal text-3xl mb-6">Wedding Venue</h3>
+            <p class="mb-6">Barkheda, Tehsil Malakheda, Alwar (Rajasthan)</p>
+            <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-white mb-8">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113454.43714574921!2d76.54580436214227!3d27.299105436329433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3972a39626e25407%3A0x633534b8c66e2c2f!2sMalakhera%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1700000000000" 
+                    width="600" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <a href="https://maps.app.goo.gl/YourActualLink" target="_blank" class="btn-gold rounded-full uppercase tracking-tighter">Get Directions</a>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-70">
+        <p>© 2026 Rakesh & Laxmi Wedding Invitation</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Initialize Animations
-        AOS.init({
-            duration: 1000,
-            once: true
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Initial Hero Animation
+        gsap.from("#home div", {
+            duration: 2,
+            y: 50,
+            opacity: 0,
+            ease: "power4.out"
         });
 
-        // Simple console message
-        console.log("Welcome to Rakesh & Lakshmi's Wedding Website!");
+        // 2. Cinematic Scroll Animation for all sections
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach((el) => {
+            gsap.from(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 60,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power2.out"
+            });
+        });
+
+        // 3. Cinematic Parallax Effect (Background Shift)
+        gsap.to(".parallax-bg", {
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: true
+            },
+            scale: 1.1,
+            rotation: 2
+        });
+
+        // 4. Subtle Floating Element Animation
+        // Create random decorative dots/flowers
+        for(let i=0; i<15; i++) {
+            let dot = document.createElement('div');
+            dot.className = 'floating-flower';
+            dot.style.left = Math.random() * 100 + "vw";
+            dot.style.top = Math.random() * 500 + "vh";
+            dot.innerHTML = "🌸"; 
+            document.body.appendChild(dot);
+
+            gsap.to(dot, {
+                y: "-=100",
+                x: "+=50",
+                duration: 5 + Math.random() * 5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        }
     </script>
 </body>
 </html>
