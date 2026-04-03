@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakesh weds Lakshmi - Wedding Invitation</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --maroon: #800000;
+            --cream: #FFFDF5;
+            --text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'Tiro Devanagari Hindi', serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,253,245,0.8), rgba(255,253,245,0.8)), 
+                        url('https://www.transparenttextures.com/patterns/mandala.png');
+            border: 15px solid var(--gold);
+            margin: 10px;
+        }
+
+        .ganesha-icon {
+            width: 80px;
+            margin-bottom: 20px;
+            filter: sepia(1) saturate(5) hue-rotate(340deg);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+
+        .couple-names {
+            font-family: 'Rozha One', serif;
+            font-size: 2.5rem;
+            color: var(--maroon);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            padding: 10px 40px;
+        }
+
+        /* Program Section */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--maroon);
+            margin: 50px 0 30px;
+            text-decoration: underline;
+        }
+
+        .itinerary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--gold);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .card h3 { color: var(--maroon); margin-bottom: 10px; border-bottom: 1px solid #eee; }
+        .date-time { font-weight: bold; color: #555; }
+
+        /* Family Section */
+        .family-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Footer/Address */
+        footer {
+            background: var(--maroon);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .contact-info { margin-top: 20px; font-size: 0.9rem; opacity: 0.9; }
+
+        /* Floating Animation */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .couple-names { font-size: 1.8rem; }
+            .family-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Ganesha_symbol.svg" class="ganesha-icon floating" alt="Ganesha">
+        <p style="letter-spacing: 3px;">|| श्री गणेशाय नमः ||</p>
+        <div data-aos="zoom-in">
+            <h1>Mangal Parinay</h1>
+            <div class="couple-names">राकेश <span style="font-size: 1.2rem;">संग</span> लक्ष्मी</div>
+            <p style="margin-top: 20px; font-size: 1.5rem; font-weight: bold;">26 अप्रैल 2026, रविवार</p>
+        </div>
+    </section>
+
+    <h2 class="section-title" data-aos="fade-up">मंगल कार्यक्रम</h2>
+    <div class="itinerary">
+        <div class="card" data-aos="flip-left">
+            <h3>चाक / लगन / भात</h3>
+            <p>गुरुवार, 22 अप्रैल 2026</p>
+            <p class="date-time">दोपहर 12:15 बजे से</p>
+        </div>
+        <div class="card" data-aos="flip-left" data-aos-delay="100">
+            <h3>महिला संगीत / प्रीतिभोज</h3>
+            <p>शनिवार, 25 अप्रैल 2026</p>
+            <p class="date-time">सांय 6:00 बजे से</p>
+        </div>
+        <div class="card" data-aos="flip-left" data-aos-delay="200">
+            <h3>घुड़-चढ़ी / बारात प्रस्थान</h3>
+            <p>रविवार, 26 अप्रैल 2026</p>
+            <p class="date-time">दोपहर 2:00 बजे / सांय 5:00 बजे</p>
+        </div>
+    </div>
+
+    <div class="family-container" data-aos="fade-up">
+        <h2 style="color: var(--maroon);">दर्शनाभिलाषी</h2>
+        <div class="family-grid">
+            <div>
+                <p><strong>रामनिवास, तोफी, पप्पू, गिर्राज,</strong></p>
+                <p>राजेन्द्र, जीतू, रमेश, लल्लू, संजय,</p>
+                <p>सुमित, राजेश, कवनेश, हेमन्त,</p>
+                <p>कपिल, आशीष, हर्षित, संदीप</p>
+            </div>
+            <div>
+                <p><strong>ननिहाल पक्ष (नाना-नानी):</strong></p>
+                <p>रामकरण-भोरी देवी</p>
+                <p>मुनीम-सुमन</p>
+                <p>पूरन-उषा, राजेन्द्र-गुडिया</p>
+            </div>
+        </div>
+    </div>
+
+    <footer data-aos="fade-in">
+        <h3>विनीत / प्रेषक</h3>
+        <p style="font-size: 1.2rem; margin: 10px 0;">गोरधन सैनी, रामस्वरूप सैनी, रामलाल सैनी</p>
+        <p>नि. जोगी मौहल्ला, बरखेड़ा</p>
+        <p>तह. मालाखेड़ा (अलवर) राज.</p>
+        
+        <div class="contact-info">
+            <p>संपर्क: 8094336081, 9636894817, 9783348694</p>
+        </div>
+        <br>
+        <p style="font-style: italic; font-size: 0.8rem;">"मेरे भाई की शादी में जलूल-जलूल आना..." - बाल मनुहार</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Simple console message
+        console.log("Welcome to Rakesh & Lakshmi's Wedding Website!");
+    </script>
+</body>
+</html>
